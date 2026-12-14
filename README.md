@@ -63,3 +63,13 @@ This project natively supports Vercel's Serverless Python Architecture!
 3. Vercel automatically reads `vercel.json` and spins up the backend serverless endpoints to proxy traffic properly, serving your HTML/CSS blazingly fast.
 
 *(Note: Vercel serverless environments are ephemeral. You must modify `backend/database.py` to point to a permanent Cloud Database like Neon Postgres or Supabase before putting it into actual production).*
+
+---
+
+## 📮 Test with Postman
+
+Import [`postman/smart-expense-tracker.postman_collection.json`](postman/smart-expense-tracker.postman_collection.json), then run the collection in order. The login request stores the JWT in `{{token}}` automatically, and every request has status-code assertions (including a `401` check without a token).
+
+## ☁️ Deploy on AWS
+
+Step-by-step guide for EC2 + Docker (with ECR/Fargate notes): [`docs/DEPLOY_AWS.md`](docs/DEPLOY_AWS.md). Set `SECRET_KEY` in a `.env` file, as `docker-compose.yml` now requires it.
